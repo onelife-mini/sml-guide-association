@@ -14,7 +14,7 @@
 
 <section class="wrap band-wrap">
   <h1 class="band">預約導覽</h1>
-  <p>飯店、旅行社與團體的導覽需求，一律由協會窗口統一接洽，再依需求安排合適的老師。</p>
+  <div class="stack" style="gap: 12px; max-width: 480px"><p>飯店、旅行社與團體的導覽需求，一律由協會窗口統一接洽，再依需求安排合適的老師。</p><a class="btn" href="#book" style="align-self: flex-start">線上預約</a></div>
 </section>
 
 <section class="wrap" style="padding-top: 40px">
@@ -35,7 +35,7 @@
   <div class="wrap section stack" style="gap: 32px">
     <div class="eyebrow"><h2>預約流程</h2></div>
     <div class="grid">
-      <div class="panel white"><span class="step">步驟 1</span><b style="font-size: 18px">聯絡協會窗口</b><span class="muted" style="font-size: 14px">提供日期、地點、人數、語言與需求</span></div>
+      <div class="panel white"><span class="step">步驟 1</span><b style="font-size: 18px">線上預約</b><span class="muted" style="font-size: 14px">填寫下方表單，或直接聯絡協會窗口</span></div>
       <div class="panel white"><span class="step">步驟 2</span><b style="font-size: 18px">協會確認報價</b><span class="muted" style="font-size: 14px">窗口回覆費用與可安排的時段</span></div>
       <div class="panel white"><span class="step">步驟 3</span><b style="font-size: 18px">安排導覽老師</b><span class="muted" style="font-size: 14px">依接團規則派案，可註明指定老師</span></div>
       <div class="panel white"><span class="step">步驟 4</span><b style="font-size: 18px">導覽與結帳</b><span class="muted" style="font-size: 14px">導覽完成後由協會統一開立收據</span></div>
@@ -43,16 +43,43 @@
   </div>
 </section>
 
+<section class="soft" id="book">
+  <div class="wrap section">
+<form class="form-card" data-send="booking" data-done="已收到預約（編號 {id}）。協會窗口確認老師與費用後，會用你留的電話或 Email 與你聯絡。">
+  <h2>線上預約導覽</h2>
+  <div class="notice"><span class="ic" aria-hidden="true">✓</span><div><small>適用對象</small>飯店、旅行社、學校與團體。送出後由<b>協會窗口</b>安排老師並與你確認費用。</div></div>
+  <div class="steps3"><div><span class="step">STEP 1</span><b>填寫預約</b><span>約 2 分鐘</span></div><div><span class="step">STEP 2</span><b>協會安排老師</b><span>依接團規則派案</span></div><div><span class="step">STEP 3</span><b>窗口與你確認</b><span>時間、路線、費用</span></div></div>
+  <div class="fgrid">
+    <label class="f" for="bk-org">單位名稱<span class="req">*</span><small>飯店、旅行社或團體名稱</small><input id="bk-org" type="text" name="單位名稱" required></label>
+    <label class="f" for="bk-name">聯絡人<span class="req">*</span><input id="bk-name" type="text" name="聯絡人" required></label>
+  </div>
+  <div class="fgrid">
+    <label class="f" for="bk-tel">聯絡電話<span class="req">*</span><input id="bk-tel" type="tel" name="聯絡電話" required placeholder="例：049-000-0000"></label>
+    <label class="f" for="bk-mail">Email<input id="bk-mail" type="email" name="Email"></label>
+  </div>
+  <div class="fgrid">
+    <label class="f" for="bk-date">導覽日期<span class="req">*</span><input id="bk-date" type="date" name="導覽日期" required></label>
+    <label class="f" for="bk-time">開始時間<input id="bk-time" type="time" name="開始時間" step="900"></label>
+    <label class="f" for="bk-ppl">人數<span class="req">*</span><input id="bk-ppl" type="number" name="人數" min="1" max="500" inputmode="numeric" required></label>
+  </div>
+  <div class="f" role="group" aria-label="導覽語言">導覽語言<span class="req">*</span><small>可複選</small><div class="pills" data-required data-label="導覽語言"><label><input type="checkbox" name="語言" value="中文"><span>中文</span></label><label><input type="checkbox" name="語言" value="台語"><span>台語</span></label><label><input type="checkbox" name="語言" value="英文"><span>英文</span></label><label><input type="checkbox" name="語言" value="日文"><span>日文</span></label><label><input type="checkbox" name="語言" value="韓文"><span>韓文</span></label><label><input type="checkbox" name="語言" value="其他"><span>其他</span></label></div></div>
+  <label class="f" for="bk-place">導覽地點或路線<small>例：飯店周邊湖畔步道、伊達邵老街；不確定可以空白，由協會建議</small><input id="bk-place" type="text" name="導覽地點或路線"></label>
+  <label class="f" for="bk-teacher">指定老師<small>沒有可以空白</small><input id="bk-teacher" type="text" name="指定老師"></label>
+  <label class="f" for="bk-note">其他需求<textarea id="bk-note" name="備註" placeholder="例：長輩較多、需要無障礙路線、想了解邵族文化"></textarea></label>
+  <label class="agree"><input type="checkbox" name="同意個資使用" value="是" required><span>我同意協會為安排導覽與聯絡目的，使用我填寫的資料。</span></label>
+  <label class="hp" aria-hidden="true">請勿填寫<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+  <p class="form-msg" role="status" hidden></p>
+  <button class="btn" type="submit" style="align-self: flex-start">送出預約</button>
+</form>
+  </div>
+</section>
+
 <section class="wrap section stack" style="gap: 28px">
-  <div class="eyebrow"><h2>協會窗口</h2></div>
+  <div class="eyebrow"><h2>也可以直接聯絡協會窗口</h2></div>
   <div class="grid">
     <div class="panel" style="background: var(--accent); color: var(--on-accent)"><span style="font-size: 13px; font-weight: 700">LINE 官方帳號</span><b style="font-size: 22px; user-select: all">[@協會帳號]</b></div>
     <div class="boxed stack" style="gap: 8px"><span class="tag" style="border: 0; padding: 0">電話</span><b style="font-size: 22px; user-select: all">[電話]</b></div>
     <div class="boxed stack" style="gap: 8px"><span class="tag" style="border: 0; padding: 0">Email</span><b style="font-size: 22px; user-select: all">[協會信箱]</b></div>
-  </div>
-  <div class="future">
-    <b>[ 第二階段：線上預約按鈕 ]</b>
-    <span>委託合約與理監事會決議完成後開放。屆時頁尾加註：預約系統由 日月潭戶外運動專家有限公司 提供技術服務。</span>
   </div>
 </section>
 
@@ -61,5 +88,7 @@
 <script src="config.js"></script>
 <script src="site.js"></script>
 <script src="data.js"></script>
+<script src="forms.js"></script>
+<script>(function(){var d=document.getElementById("bk-date");if(d){var t=new Date();t.setDate(t.getDate()+1);d.min=t.toISOString().slice(0,10);}})();</script>
 </body>
 </html>

@@ -64,7 +64,7 @@
         if (!res.ok) throw new Error(res.error || '送出失敗');
         form.reset();
         var prev = form.querySelector('.prev'); if (prev) { prev.style.backgroundImage = ''; prev.textContent = '尚未選擇'; }
-        show('ok', form.getAttribute('data-done') || '已送出，謝謝！協會窗口會再與你聯絡。');
+        show('ok', (form.getAttribute('data-done') || '已送出，謝謝！協會窗口會再與你聯絡。').replace('{id}', res.id || ''));
       }).catch(function (err) {
         show('err', '沒有送出成功：' + (err && err.message && err.message !== 'Failed to fetch' ? err.message : '網路連線有問題') + '。請稍後再試，或直接聯絡協會窗口。');
       }).then(function () { btn.disabled = false; btn.textContent = label; });
